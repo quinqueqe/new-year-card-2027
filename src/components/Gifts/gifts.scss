@@ -28,6 +28,8 @@
 		border: 1px solid rgba(255, 255, 255, .12);
 		border-radius: 16px;
 		transition: transform .25s ease, border-color .25s ease, background .25s ease;
+	z-index: 100;
+
 	}
 
 	&__item:hover {

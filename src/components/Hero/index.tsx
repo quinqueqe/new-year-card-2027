@@ -1,12 +1,15 @@
-import { useState } from 'react'
+import { Dispatch, SetStateAction } from 'react'
 import Countdown from '../Countdown'
 import './Hero.scss'
 
-export default function Hero() {
-	const [warm, setWarm] = useState(false)
+type Props = {
+	onGame: boolean
+	setOnGame: Dispatch<SetStateAction<boolean>>
+}
 
+export default function Hero({ onGame, setOnGame }: Props) {
 	return (
-		<section className={`hero ${warm ? 'hero--warm' : ''}`}>
+		<section className={`hero ${onGame ? 'hero--warm' : ''}`}>
 			<div className='hero__container container'>
 				<span className='hero__badge'>2027 уже близко</span>
 				<h1 className='hero__title'>
@@ -18,8 +21,13 @@ export default function Hero() {
 
 				<Countdown />
 
-				<button className='hero__toggle' onClick={() => setWarm(v => !v)}>
-					{warm ? 'Холодный режим' : 'Теплый режим'}
+				<button
+					className='hero__toggle'
+					onClick={() => {
+						setOnGame(v => !v)
+					}}
+				>
+					{onGame ? 'Закончить игру' : 'Начать игру'}
 				</button>
 			</div>
 		</section>

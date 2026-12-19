@@ -1,0 +1,32 @@
+.find {
+	position: absolute;
+	inset: 0;
+	z-index: 100;
+	pointer-events: none;
+
+	&-span {
+		position: absolute;
+		z-index: 100;
+		font-size: 1.5rem;
+		line-height: 1;
+		cursor: pointer;
+		pointer-events: auto;
+		user-select: none;
+		padding: 0;
+		margin: 0;
+		border: none;
+		background: transparent;
+		opacity: 0;
+		filter: blur(8px);
+		animation-name: findAppear;
+		animation-timing-function: ease;
+		animation-fill-mode: forwards;
+	}
+}
+
+@keyframes findAppear {
+	to {
+		opacity: 1;
+		filter: blur(0);
+	}
+}
